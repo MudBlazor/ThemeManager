@@ -4,7 +4,7 @@
     "config:recommended",
     "github>MudBlazor/Workflows//renovate/maintenance"
   ],
-  "labels": ["dependencies"],
+  "labels": ["dependency"],
   "packageRules": [
     {
       "description": "Group non-major NuGet updates into a single PR",
