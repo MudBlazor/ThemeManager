@@ -1,7 +1,8 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "extends": [
-    "config:recommended"
+    "config:recommended",
+    "github>MudBlazor/Workflows//renovate/maintenance"
   ],
   "labels": ["dependencies"],
   "packageRules": [
@@ -12,7 +13,13 @@
       "groupName": "NuGet packages (non-major)"
     },
     {
-      "description": "ASP.NET Core packages are pinned per target framework (net9.0 -> 9.0.x, net10.0 -> 10.0.x); majors must follow a TFM upgrade instead",
+      "description": "Keep published library framework dependency minimums pinned so consumers are not forced onto newer ASP.NET Core patch versions",
+      "matchFileNames": ["src/MudBlazor.ThemeManager/MudBlazor.ThemeManager.csproj"],
+      "matchPackageNames": ["Microsoft.AspNetCore.*"],
+      "enabled": false
+    },
+    {
+      "description": "ASP.NET Core packages in the sample app track its target framework (net10.0 -> 10.0.x); majors must follow a TFM upgrade instead",
       "matchPackageNames": ["Microsoft.AspNetCore.*"],
       "matchUpdateTypes": ["major"],
       "enabled": false
@@ -22,11 +29,6 @@
       "matchPackageNames": ["MudBlazor"],
       "matchUpdateTypes": ["major"],
       "dependencyDashboardApproval": true
-    },
-    {
-      "description": "Group GitHub Actions updates into a single PR",
-      "matchManagers": ["github-actions"],
-      "groupName": "GitHub Actions"
     }
   ]
 }
