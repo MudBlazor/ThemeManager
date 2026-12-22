@@ -1,7 +1,8 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "extends": [
-    "config:recommended"
+    "config:recommended",
+    "github>MudBlazor/Workflows//renovate/maintenance"
   ],
   "labels": ["dependencies"],
   "packageRules": [
@@ -16,17 +17,6 @@
       "matchPackageNames": ["Microsoft.AspNetCore.*"],
       "matchUpdateTypes": ["major"],
       "enabled": false
-    },
-    {
-      "description": "MudBlazor majors are breaking for this library; require approval from the dependency dashboard",
-      "matchPackageNames": ["MudBlazor"],
-      "matchUpdateTypes": ["major"],
-      "dependencyDashboardApproval": true
-    },
-    {
-      "description": "Group GitHub Actions updates into a single PR",
-      "matchManagers": ["github-actions"],
-      "groupName": "GitHub Actions"
     }
   ]
 }
