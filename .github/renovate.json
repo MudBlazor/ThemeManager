@@ -13,13 +13,14 @@
       "groupName": "NuGet packages (non-major)"
     },
     {
-      "description": "Keep published library framework dependency minimums pinned so consumers are not forced onto newer ASP.NET Core patch versions",
+      "description": "Keep published library dependency minimums pinned so consumers are not forced onto newer ASP.NET Core or MudBlazor minor/patch releases",
       "matchFileNames": ["src/MudBlazor.ThemeManager/MudBlazor.ThemeManager.csproj"],
-      "matchPackageNames": ["Microsoft.AspNetCore.*"],
+      "matchPackageNames": ["Microsoft.AspNetCore.*", "MudBlazor"],
+      "matchUpdateTypes": ["minor", "patch"],
       "enabled": false
     },
     {
-      "description": "ASP.NET Core packages in the sample app track its target framework (net10.0 -> 10.0.x); majors must follow a TFM upgrade instead",
+      "description": "ASP.NET Core packages track the target framework; majors must follow a TFM upgrade instead",
       "matchPackageNames": ["Microsoft.AspNetCore.*"],
       "matchUpdateTypes": ["major"],
       "enabled": false
